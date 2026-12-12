@@ -5,14 +5,23 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      # The typescript-eslint parser and plugin are peer dependencies of each other
+      # and of ESLint; bumped separately, npm ci fails with ERESOLVE.
+      eslint:
+        patterns:
+          - "eslint"
+          - "@eslint/*"
+          - "@typescript-eslint/*"
+          - "typescript-eslint"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
     groups:
-      # init and analyze must always run the same CodeQL version, or the
-      # analysis fails with a config/version mismatch. Update them together.
-      codeql-action:
+      # One PR for all action updates (keeps CodeQL init/analyze in step too).
+      # GitHub refuses token merges of workflow changes, so this one is merged by hand.
+      github-actions:
         patterns:
-          - "github/codeql-action/*"
+          - "*"

@@ -25,9 +25,7 @@
     "@rollup/plugin-node-resolve": "^16.0.0",
     "@rollup/plugin-terser": "^1.0.2",
     "@rollup/plugin-typescript": "^12.3.1",
-    "@typescript-eslint/eslint-plugin": "^7.0.0",
-    "@typescript-eslint/parser": "^7.0.0",
-    "eslint": "^8.57.0",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "husky": "^9.1.7",
@@ -35,12 +33,13 @@
     "prettier": "^3.10.1",
     "rollup": "^4.70.0",
     "rollup-plugin-serve": "^3.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
   },
   "scripts": {
     "start": "rollup -c rollup.config.dev.js --watch",
     "build": "npm run lint && npm run rollup",
-    "lint": "eslint src --ext .ts",
+    "lint": "eslint src",
     "rollup": "rollup -c rollup.config.js",
     "prepare": "husky"
   },

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { CarrierEntityConfig } from './types';
 
 export interface CarrierSensorType {
