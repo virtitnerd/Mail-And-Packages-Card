@@ -5,6 +5,15 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      # The typescript-eslint parser and plugin are peer dependencies of each other
+      # and of ESLint; bumped separately, npm ci fails with ERESOLVE.
+      eslint:
+        patterns:
+          - "eslint"
+          - "@eslint/*"
+          - "@typescript-eslint/*"
+          - "typescript-eslint"
 
   - package-ecosystem: "github-actions"
     directory: "/"
