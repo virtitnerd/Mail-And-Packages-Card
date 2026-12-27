@@ -1,5 +1,10 @@
 # Mail-And-Packages-Card
 
+[![GitHub Release](https://img.shields.io/github/v/release/virtitnerd/Mail-And-Packages-Card?style=flat-square)](https://github.com/virtitnerd/Mail-And-Packages-Card/releases)
+[![Downloads](https://img.shields.io/github/downloads/virtitnerd/Mail-And-Packages-Card/total?style=flat-square)](https://github.com/virtitnerd/Mail-And-Packages-Card/releases)
+[![License](https://img.shields.io/github/license/virtitnerd/Mail-And-Packages-Card?style=flat-square)](LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/virtitnerd/Mail-And-Packages-Card?style=flat-square)](https://github.com/virtitnerd/Mail-And-Packages-Card/commits/master)
+
 A custom Lovelace card for the [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) for Home Assistant.
 
 > **Project history:** this began as [moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages-Custom-Card), which has had no commits since 2021. It has since been rewritten (Lit 3, a per-carrier registry, a visual editor, a compact card) and is maintained here as an independent repository. The full original commit history is preserved. Issues and pull requests belong here.
@@ -21,33 +26,21 @@ Displays carrier package counts, delivery status badges, camera feeds, and summa
 
 - [@moralmunky](https://github.com/moralmunky) — Original author
 - [@firstof9](https://github.com/firstof9) — Major contributions and long-term maintenance
-- [@virtitnerd](https://github.com/virtitnerd) — Full rewrite: Lit 3.x, 43-carrier registry, per-carrier sensor types, modern visual editor, camera conditional display
+- [@virtitnerd](https://github.com/virtitnerd) — Full rewrite: Lit 3.x, 56-carrier registry, per-carrier sensor types, modern visual editor, camera conditional display
 
-## Requirements
-
-- Home Assistant **2025.5** or newer
-- [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) **0.5.1** or newer
+<!-- ha-marketplace:exclude-start -->
 
 ## Installation
 
-### HACS (Recommended)
+Requires **Home Assistant 2025.5.0 or later** (the same minimum as the integration) and the [Mail and Packages integration](https://github.com/moralmunky/Home-Assistant-Mail-And-Packages) **0.5.1 or later**. Some carriers and sensors need a newer integration release; see [Supported Carriers](#supported-carriers).
 
-1. Have [HACS](https://hacs.xyz) installed
-2. Go to **HACS → Frontend**
-3. Click the three-dot menu → **Custom repositories**
-4. Add `https://github.com/virtitnerd/Mail-And-Packages-Card` with type **Dashboard**
-5. Search for "Mail and Packages" and install
-6. Clear your browser cache
+[![Open your Home Assistant instance and show this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=virtitnerd&repository=Mail-And-Packages-Card&category=plugin) Add the repository to the Marketplace, install **Mail and Packages Custom Card**, then refresh your browser.
 
-### Manual
+Without the button: open **Settings > Marketplace**, choose **Add from link**, enter `https://github.com/virtitnerd/Mail-And-Packages-Card` and install it.
 
-Copy `dist/Home-Assistant-Mail-And-Packages-Custom-Card.js` to `config/www/` (the icons are bundled into this one file), then add the resource:
+To install manually instead, download `Home-Assistant-Mail-And-Packages-Custom-Card.js` from the [latest release](https://github.com/virtitnerd/Mail-And-Packages-Card/releases) into your `config/www/` folder (the icons are bundled into this one file), then add it under **Settings > Dashboards > Resources** as `/local/Home-Assistant-Mail-And-Packages-Custom-Card.js`, type **JavaScript Module**.
 
-**Settings → Dashboards → Resources → Add resource**
-```
-URL:  /local/Home-Assistant-Mail-And-Packages-Custom-Card.js
-Type: JavaScript Module
-```
+<!-- ha-marketplace:exclude-end -->
 
 ## Cards
 
@@ -89,6 +82,7 @@ name: Mail and Packages          # optional card title
 entity_mail_updated:          sensor.mail_updated
 entity_packages_in_transit:   sensor.mail_packages_in_transit
 entity_packages_delivered:    sensor.mail_packages_delivered
+entity_packages_ready:        sensor.mail_packages_ready
 entity_delivery_message:      sensor.mail_deliveries_message   # optional text sensor
 
 # ── Per-carrier configuration ─────────────────────────────────────────────────
@@ -120,7 +114,9 @@ carriers:
   amazon:
     entity_packages:   sensor.mail_amazon_packages
     entity_delivered:  sensor.mail_amazon_packages_delivered
+    entity_delivering: sensor.mail_amazon_packages_delivering
     entity_exception:  sensor.mail_amazon_exception
+    entity_attempted:  sensor.mail_amazon_attempted
     entity_hub:        sensor.mail_amazon_hub_packages
     entity_otp:        sensor.mail_amazon_otp
     entity_camera:     camera.mail_amazon_delivery_camera
@@ -144,6 +140,7 @@ carriers:
 | `entity_packages_in_transit` | entity ID | Aggregate in-transit count sensor |
 | `entity_packages_delivering` | entity ID | Aggregate out-for-delivery count sensor |
 | `entity_packages_delivered` | entity ID | Aggregate delivered count sensor |
+| `entity_packages_ready` | entity ID | Aggregate ready-for-pickup count sensor |
 | `entity_delivery_message` | entity ID | Any text sensor displayed as a delivery summary |
 
 ### Per-Carrier Options
@@ -157,6 +154,8 @@ All fields are optional. Omit any sensor you don't want displayed.
 | `entity_delivering` | entity ID | Out-for-delivery count |
 | `entity_delivered` | entity ID | Delivered count |
 | `entity_exception` | entity ID | Exception/problem count |
+| `entity_attempted` | entity ID | Attempted delivery count (Amazon only) |
+| `entity_ready` | entity ID | Ready-for-pickup count (InPost.pl only) |
 | `entity_pickup` | entity ID | Scheduled pickup count (USPS only) |
 | `entity_hub` | entity ID | Hub Locker count (Amazon only) |
 | `entity_otp` | entity ID | OTP code sensor (Amazon only) |
@@ -212,8 +211,23 @@ All fields are optional. Omit any sensor you don't want displayed.
 | BuildingLink | `buildinglink` | ✓ |
 | Rewe Lieferservice | `rewe_lieferservice` | ✓ |
 | Bonshaw | `bonshaw_distribution_network` | fallback |
+| FedEx Mexico | `fedex_mx` | ✓ (shared FedEx icon) |
+| Temu | `temu` | ✓ |
+| eBay | `ebay` | ✓ |
+| PledgeBox | `pledgebox` | ✓ |
+| 4PX | `fourpx` | ✓ |
+| Allegro One | `allegro_one` | ✓ |
+| ORLEN Paczka | `orlen_paczka` | ✓ |
+| Walmart Mexico | `walmart_mx` | ✓ (shared Walmart icon) |
+| Mercado Libre | `mercadolibre` | ✓ |
+| Bambu Lab | `bambulab` | ✓ |
+| Tractor Supply | `tractor_supply` | ✓ |
+| Cost Plus Drugs | `costplusdrugs` | ✓ |
+| Chewy | `chewy` | ✓ |
 
 Carriers marked "fallback" display a generic delivery icon. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute a branded icon.
+
+FedEx Mexico, Walmart Mexico, Mercado Libre, Bambu Lab, Tractor Supply, Cost Plus Drugs, Chewy, eBay **Delivered** and the pickup-ready sensors are new in the integration's 0.6.13 releases (betas at the time of writing).
 
 Carrier logos are trademarks of their respective owners and are used here only to identify each carrier.
 
@@ -234,4 +248,4 @@ npm run build     # lint + build to dist/
 npm start         # watch mode with dev server (port 5000)
 ```
 
-Stack: Lit 3.x · TypeScript 5.x · Rollup 4.x
+Stack: Lit 3.x · TypeScript 6.x · Rollup 5.x
