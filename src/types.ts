@@ -19,6 +19,10 @@ export interface CarrierEntityConfig {
   entity_delivered?: string;
   /** e.g. sensor.mail_usps_exception */
   entity_exception?: string;
+  /** Amazon only: sensor.mail_amazon_attempted */
+  entity_attempted?: string;
+  /** InPost.pl only: sensor.mail_inpost_pl_ready */
+  entity_ready?: string;
   /** USPS only: sensor.mail_usps_scheduled_pickup */
   entity_pickup?: string;
   /** Amazon Hub only: sensor.mail_amazon_hub_packages */
@@ -54,6 +58,8 @@ export interface MailAndPackagesCardConfig extends LovelaceCardConfig {
   entity_packages_delivered?: string;
   /** sensor.mail_packages_delivering — aggregate out-for-delivery total */
   entity_packages_delivering?: string;
+  /** sensor.mail_packages_ready — aggregate ready-for-pickup total */
+  entity_packages_ready?: string;
   /** Any text sensor whose state is shown as a delivery summary message */
   entity_delivery_message?: string;
 

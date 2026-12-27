@@ -1,7 +1,7 @@
 import type { CarrierEntityConfig } from './types';
 
 export interface CarrierSensorType {
-  /** Identifier: 'mail' | 'packages' | 'delivering' | 'delivered' | 'exception' | 'pickup' | 'hub' | 'otp' */
+  /** Identifier: 'mail' | 'packages' | 'delivering' | 'delivered' | 'exception' | 'attempted' | 'pickup' | 'ready' | 'hub' | 'otp' */
   key: string;
   /** Key in CarrierEntityConfig that holds this sensor's entity ID */
   configKey: keyof CarrierEntityConfig;
@@ -66,6 +66,18 @@ const SENSOR_PICKUP: CarrierSensorType = {
   label: 'Pickup',
 };
 
+const SENSOR_ATTEMPTED: CarrierSensorType = {
+  key: 'attempted',
+  configKey: 'entity_attempted',
+  label: 'Attempted',
+};
+
+const SENSOR_READY: CarrierSensorType = {
+  key: 'ready',
+  configKey: 'entity_ready',
+  label: 'Ready for Pickup',
+};
+
 const SENSOR_HUB: CarrierSensorType = {
   key: 'hub',
   configKey: 'entity_hub',
@@ -113,7 +125,15 @@ export const CARRIERS: CarrierDefinition[] = [
     image: 'img/square_amazon.png',
     exceptionImage: 'img/square_amazon_exception.png',
     hubImage: 'img/square_amazon-hub.png',
-    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERED, SENSOR_EXCEPTION, SENSOR_HUB, SENSOR_OTP],
+    sensors: [
+      SENSOR_PACKAGES,
+      SENSOR_DELIVERING,
+      SENSOR_DELIVERED,
+      SENSOR_EXCEPTION,
+      SENSOR_ATTEMPTED,
+      SENSOR_HUB,
+      SENSOR_OTP,
+    ],
     hasCamera: true,
   },
   {
@@ -177,7 +197,7 @@ export const CARRIERS: CarrierDefinition[] = [
     name: 'InPost.pl',
     image: 'img/square_inpost.png',
     url: 'https://inpost.pl',
-    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED, SENSOR_READY],
   },
   {
     key: 'dpd_com_pl',
@@ -389,6 +409,97 @@ export const CARRIERS: CarrierDefinition[] = [
     name: 'bpost',
     image: 'img/square_bpost.png',
     url: 'https://www.bpost.be',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'fedex_mx',
+    name: 'FedEx Mexico',
+    image: 'img/square_fedex.png',
+    url: 'https://www.fedex.com/es-mx/tracking.html',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'temu',
+    name: 'Temu',
+    image: 'img/square_temu.png',
+    url: 'https://www.temu.com',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'ebay',
+    name: 'eBay',
+    image: 'img/square_ebay.png',
+    url: 'https://www.ebay.com',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'pledgebox',
+    name: 'PledgeBox',
+    image: 'img/square_pledgebox.png',
+    url: 'https://www.pledgebox.com',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING],
+  },
+  {
+    key: 'fourpx',
+    name: '4PX',
+    image: 'img/square_fourpx.png',
+    url: 'https://www.4px.com',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING],
+  },
+  {
+    key: 'allegro_one',
+    name: 'Allegro One',
+    image: 'img/square_allegro_one.png',
+    url: 'https://allegro.pl',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'orlen_paczka',
+    name: 'ORLEN Paczka',
+    image: 'img/square_orlen_paczka.png',
+    url: 'https://www.orlenpaczka.pl',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERED],
+  },
+  {
+    key: 'walmart_mx',
+    name: 'Walmart Mexico',
+    image: 'img/square_walmart.png',
+    url: 'https://www.walmart.com.mx',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'mercadolibre',
+    name: 'Mercado Libre',
+    image: 'img/square_mercadolibre.png',
+    url: 'https://www.mercadolibre.com.mx',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'bambulab',
+    name: 'Bambu Lab',
+    image: 'img/square_bambulab.png',
+    url: 'https://bambulab.com',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'tractor_supply',
+    name: 'Tractor Supply',
+    image: 'img/square_tractor_supply.png',
+    url: 'https://www.tractorsupply.com',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'costplusdrugs',
+    name: 'Cost Plus Drugs',
+    image: 'img/square_costplusdrugs.png',
+    url: 'https://www.costplusdrugs.com',
+    sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
+  },
+  {
+    key: 'chewy',
+    name: 'Chewy',
+    image: 'img/square_chewy.png',
+    url: 'https://www.chewy.com',
     sensors: [SENSOR_PACKAGES, SENSOR_DELIVERING, SENSOR_DELIVERED],
   },
 ];
