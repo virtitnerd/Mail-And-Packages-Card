@@ -8,6 +8,7 @@
     "last_check": "Last Check",
     "in_transit": "In Transit",
     "delivering": "Out for Delivery",
-    "delivered": "Delivered"
+    "delivered": "Delivered",
+    "ready": "Ready for Pickup"
   }
 }

@@ -63,6 +63,9 @@ Add an entry to the `CARRIERS` array. Copy the shape from an existing carrier an
 | `SENSOR_DELIVERING` | `entity_delivering` | Out for Delivery |
 | `SENSOR_DELIVERED` | `entity_delivered` | Delivered |
 | `SENSOR_EXCEPTION` | `entity_exception` | Exception |
+| `SENSOR_ATTEMPTED` | `entity_attempted` | Attempted |
+| `SENSOR_PICKUP` | `entity_pickup` | Pickup |
+| `SENSOR_READY` | `entity_ready` | Ready for Pickup |
 | `SENSOR_HUB` | `entity_hub` | Hub Locker |
 | `SENSOR_OTP` | `entity_otp` | OTP Code |
 
@@ -82,7 +85,6 @@ Confirm the new carrier section appears on a card configured with that carrier's
 - **Bug fixes** — Open an issue first if the fix is non-trivial, so we can agree on the approach.
 - **UI/UX improvements** — Describe the change and attach a screenshot in the PR description.
 - **New languages** — Add a JSON file under `src/localize/languages/` following the structure of `en.json`, then import it in `src/localize/localize.ts`.
-- **Test improvements** — The test suite uses Web Test Runner + Playwright. See `test/card.test.ts` for examples.
 
 ## Code Style
 

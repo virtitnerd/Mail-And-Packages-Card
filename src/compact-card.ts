@@ -55,6 +55,7 @@ export class MailandpackagesCompactCard extends LitElement {
     const inTransit = cfg.entity_packages_in_transit ? states[cfg.entity_packages_in_transit] : undefined;
     const delivering = cfg.entity_packages_delivering ? states[cfg.entity_packages_delivering] : undefined;
     const delivered = cfg.entity_packages_delivered ? states[cfg.entity_packages_delivered] : undefined;
+    const ready = cfg.entity_packages_ready ? states[cfg.entity_packages_ready] : undefined;
     const deliveryMsg = cfg.entity_delivery_message ? states[cfg.entity_delivery_message] : undefined;
     const carriers = cfg.carriers || {};
 
@@ -114,7 +115,7 @@ export class MailandpackagesCompactCard extends LitElement {
       <ha-card class="compact-card" tabindex="0">
         ${cfg.name ? html`<div class="compact-title">${cfg.name}</div>` : ''}
         ${
-          inTransit || delivering || delivered || uspsMailState
+          inTransit || delivering || delivered || ready || uspsMailState
             ? html`
                 <div class="compact-summary">
                   ${
@@ -157,6 +158,16 @@ export class MailandpackagesCompactCard extends LitElement {
                           <span class="summary-item" title="${mailboxBreakdown(delivered).trim()}">
                             <img class="row-icon" src="${iconUrl('img/square_delivery.png')}" alt="Delivered" />
                             Delivered:&nbsp;<strong>${delivered.state}</strong>
+                          </span>
+                        `
+                      : ''
+                  }
+                  ${
+                    ready
+                      ? html`
+                          <span class="summary-item" title="${mailboxBreakdown(ready).trim()}">
+                            <img class="row-icon" src="${iconUrl('img/square_delivery.png')}" alt="" />
+                            ${localize('common.ready')}:&nbsp;<strong>${ready.state}</strong>
                           </span>
                         `
                       : ''

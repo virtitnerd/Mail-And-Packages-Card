@@ -16,6 +16,33 @@ on:
 permissions: {}
 
 jobs:
+  ha-minimum:
+    name: Home Assistant minimum matches integration
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare with the latest integration release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: moralmunky/Home-Assistant-Mail-And-Packages
+        run: |
+          tag=$(gh api "repos/$REPO/releases/latest" --jq .tag_name)
+          want=$(gh api "repos/$REPO/contents/hacs.json?ref=$tag" -H "Accept: application/vnd.github.raw" | jq -r .homeassistant)
+          have=$(jq -r .homeassistant hacs.json)
+          echo "integration $tag: $want, card: $have"
+          test "$want" = "$have"
+
   hacs: # https://github.com/hacs/action
     name: HACS validation
     runs-on: ubuntu-latest

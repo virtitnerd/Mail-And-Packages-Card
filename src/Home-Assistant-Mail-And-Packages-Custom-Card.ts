@@ -77,6 +77,8 @@ export class MailandpackagesCard extends LitElement {
       ? this.hass.states[this.config.entity_packages_delivered]
       : undefined;
 
+    const ready = this.config.entity_packages_ready ? this.hass.states[this.config.entity_packages_ready] : undefined;
+
     const deliveryMsg = this.config.entity_delivery_message
       ? this.hass.states[this.config.entity_delivery_message]
       : undefined;
@@ -87,7 +89,7 @@ export class MailandpackagesCard extends LitElement {
 
     return html`
       <ha-card class="mail-and-packages" tabindex="0">
-        ${this._renderHeader(mailUpdated)} ${this._renderSummary(inTransit, delivering, delivered, uspsMail)}
+        ${this._renderHeader(mailUpdated)} ${this._renderSummary(inTransit, delivering, delivered, ready, uspsMail)}
         ${deliveryMsg ? html`<p class="delivery-message">${deliveryMsg.state}</p>` : ''}
         <div class="carriers">${CARRIERS.map((carrier) => this._renderCarrier(carrier, carriers[carrier.key]))}</div>
       </ha-card>
@@ -112,8 +114,8 @@ export class MailandpackagesCard extends LitElement {
     `;
   }
 
-  private _renderSummary(inTransit: any, delivering: any, delivered: any, uspsMail?: any): TemplateResult {
-    if (!inTransit && !delivering && !delivered && !uspsMail) return html``;
+  private _renderSummary(inTransit: any, delivering: any, delivered: any, ready: any, uspsMail?: any): TemplateResult {
+    if (!inTransit && !delivering && !delivered && !ready && !uspsMail) return html``;
     return html`
       <div class="summary-row">
         ${
@@ -176,6 +178,23 @@ export class MailandpackagesCard extends LitElement {
                     <span class="badge-count">${delivered.state}</span>
                   </div>
                   <span class="badge-label">${localize('common.delivered')}</span>
+                </div>
+              `
+            : ''
+        }
+        ${
+          ready
+            ? html`
+                <div class="summary-badge" title="${localize('common.ready')}${mailboxBreakdown(ready)}">
+                  <div class="badge-icon-wrap">
+                    <img
+                      class="badge-img"
+                      src="${iconUrl('img/square_delivery.png')}"
+                      alt="${localize('common.ready')}"
+                    />
+                    <span class="badge-count">${ready.state}</span>
+                  </div>
+                  <span class="badge-label">${localize('common.ready')}</span>
                 </div>
               `
             : ''

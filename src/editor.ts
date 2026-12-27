@@ -222,6 +222,9 @@ export class MailandpackagesCardEditor extends LitElement implements LovelaceCar
             ${this._entityPicker('Packages Delivered', cfg.entity_packages_delivered, ['sensor'], (v) =>
               this._setTopLevel('entity_packages_delivered', v),
             )}
+            ${this._entityPicker('Packages Ready for Pickup', cfg.entity_packages_ready, ['sensor'], (v) =>
+              this._setTopLevel('entity_packages_ready', v),
+            )}
             ${this._entityPicker(
               'Delivery Message (optional text sensor)',
               cfg.entity_delivery_message,
